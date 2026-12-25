@@ -1,0 +1,28 @@
+name: mm_kids_code
+description: "Mm Kids Code - offline block coding for Myanmar kids aged 7-12. Snap colourful blocks together, run them on a stage, and learn coding step by step in Burmese (English toggle). Fully offline, no account, no ads, lifetime Pro."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Local progress/projects storage in the app documents directory (offline).
+  path_provider: 2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/
+  fonts:
+    - family: NotoSansMyanmar
+      fonts:
+        - asset: assets/fonts/NotoSansMyanmar-Regular.ttf
