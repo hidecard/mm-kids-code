@@ -23,6 +23,9 @@ class AppState extends ChangeNotifier {
   String? loadError;
 
   bool my = true;
+
+  /// "system" (default) | "light" | "dark" — Mm Exam theme sheet choice.
+  String themeChoice = "system";
   List<Chapter> chapters = const [];
   List<Lesson> lessons = const [];
   final Set<String> completedLessons = {};
@@ -56,6 +59,17 @@ class AppState extends ChangeNotifier {
     if (ids.isEmpty) return 0;
     final done = ids.where(completedLessons.contains).length;
     return done / ids.length;
+  }
+
+  /// First unfinished lesson in an unlocked chapter (Home continue card).
+  Lesson? get nextLesson {
+    for (final chapter in chapters) {
+      if (!chapterUnlocked(chapter)) continue;
+      for (final lesson in lessonsOf(chapter)) {
+        if (!completedLessons.contains(lesson.id)) return lesson;
+      }
+    }
+    return null;
   }
 
   int get totalLessons => lessons.length;
@@ -105,6 +119,11 @@ class AppState extends ChangeNotifier {
         if (decoded is Map) {
           final json = Map<String, dynamic>.from(decoded);
           my = json["my"] != false;
+          final rawTheme = json["themeChoice"]?.toString() ?? "system";
+          themeChoice =
+              const {"system", "light", "dark"}.contains(rawTheme)
+                  ? rawTheme
+                  : "system";
           deviceCode = json["deviceCode"]?.toString() ?? "";
           licenceKey = json["licenceKey"]?.toString() ?? "";
           streakDays =
@@ -160,6 +179,7 @@ class AppState extends ChangeNotifier {
       await file.writeAsString(
         jsonEncode({
           "my": my,
+          "themeChoice": themeChoice,
           "deviceCode": deviceCode,
           "licenceKey": licenceKey,
           "streakDays": streakDays,
@@ -172,6 +192,13 @@ class AppState extends ChangeNotifier {
     } catch (_) {
       // Persistence failure must never crash the kid's session.
     }
+  }
+
+  void setThemeChoice(String choice) {
+    if (!const {"system", "light", "dark"}.contains(choice)) return;
+    themeChoice = choice;
+    notifyListeners();
+    save();
   }
 
   void setLanguage(bool myLanguage) {

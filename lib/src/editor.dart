@@ -261,12 +261,12 @@ class _EditorScreenState extends State<EditorScreen> {
         title: Text(widget.title),
         actions: [
           IconButton(
-            icon: const Icon(Icons.save_outlined),
+            icon: const Icon(Icons.save_rounded),
             tooltip: s.saveProject,
             onPressed: _saveProject,
           ),
           IconButton(
-            icon: const Icon(Icons.delete_sweep_outlined),
+            icon: const Icon(Icons.delete_sweep_rounded),
             tooltip: s.clearProgram,
             onPressed: () => setState(() {
               _program = [];
@@ -288,14 +288,14 @@ class _EditorScreenState extends State<EditorScreen> {
                 Expanded(
                   flex: 5,
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(18,18,9,28),
                     child: stagePane,
                   ),
                 ),
                 Expanded(
                   flex: 6,
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(9,18,18,28),
                     child: blocksPane,
                   ),
                 ),
@@ -303,10 +303,10 @@ class _EditorScreenState extends State<EditorScreen> {
             );
           }
           return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(18,18,18,28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [stagePane, const SizedBox(height: 16), blocksPane],
+              children: [stagePane, const SizedBox(height: 22), blocksPane],
             ),
           );
         },
@@ -316,110 +316,123 @@ class _EditorScreenState extends State<EditorScreen> {
 
   Widget _buildStagePane() {
     final challenge = widget.challenge;
+    final scheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Stage(view: _stage),
-        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: scheme.surface,
+            borderRadius: BorderRadius.circular(Radii.hero),
+            border: Border.all(color: scheme.outline, width: 1.5),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.10),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Stage(view: _stage),
+        ),
+        const SizedBox(height: Space.listGap),
         Row(
           children: [
             Expanded(
-              child: FilledButton.icon(
+              child: ChunkyButton(
                 onPressed: _running ? _stop : _run,
-                icon: Icon(_running ? Icons.stop : Icons.play_arrow),
-                label: Text(_running ? s.stop : s.run),
-                style: FilledButton.styleFrom(
-                  backgroundColor: _running
-                      ? const Color(0xFFDC2626)
-                      : const Color(0xFF059669),
-                  foregroundColor: Colors.white,
-                ),
+                label: _running ? s.stop : s.run,
+                icon: _running ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                color: _running ? Brand.danger : Brand.green,
+                expand: true,
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 12),
             OutlinedButton.icon(
               onPressed: _clearStage,
-              icon: const Icon(Icons.restart_alt),
+              icon: const Icon(Icons.restart_alt_rounded),
               label: Text(s.clearStage),
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(48, 52),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
-              ),
             ),
           ],
         ),
         if (_capped) ...[
-          const SizedBox(height: 10),
-          _notice(Icons.info_outline, s.cappedMessage),
+          const SizedBox(height: Space.listGap),
+          _notice(Icons.info_rounded, s.cappedMessage),
         ],
         if (_vars.isNotEmpty) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: Space.listGap),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              Chip(
-                avatar: const Icon(Icons.data_object, size: 18),
-                label: Text(s.variables),
+              HudChip(
+                icon: Icons.data_object_rounded,
+                value: s.variables,
+                color: Brand.streak,
               ),
               for (final entry in _vars.entries)
-                Chip(label: Text("${entry.key} = ${_fmtNum(entry.value)}")),
+                HudChip(
+                  icon: Icons.stars_rounded,
+                  value: "${entry.key} = ${_fmtNum(entry.value)}",
+                  color: Brand.xp,
+                ),
             ],
           ),
         ],
         if (challenge != null) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: Space.listGap),
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.emoji_events_outlined),
-                      const SizedBox(width: 8),
+                      const Medallion(
+                        icon: Icons.emoji_events_rounded,
+                        color: Brand.xp,
+                        size: 48,
+                      ),
+                      const SizedBox(width: 12),
                       Text(
                         s.challenge,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w800),
+                        style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(challenge.desc(widget.state.my)),
                   const SizedBox(height: 12),
-                  FilledButton.icon(
+                  Text(
+                    challenge.desc(widget.state.my),
+                    style: const TextStyle(fontSize: 16.5, height: 1.5),
+                  ),
+                  const SizedBox(height: 16),
+                  ChunkyButton(
                     onPressed: _checkChallenge,
-                    icon: const Icon(Icons.fact_check_outlined),
-                    label: Text(s.check),
+                    label: s.check,
+                    icon: Icons.fact_check_rounded,
+                    color: Brand.indigo,
+                    expand: true,
                   ),
                   if (_checkResults != null) ...[
-                    const SizedBox(height: 12),
-                    _notice(
-                      _checkResults!.every((r) => r.passed)
-                          ? Icons.celebration_outlined
-                          : Icons.lightbulb_outline,
-                      _checkResults!.every((r) => r.passed)
-                          ? s.checkPassed
-                          : s.checkFailed,
-                    ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: Space.listGap),
+                    _feedbackPanel(),
+                    const SizedBox(height: 6),
                     for (final result in _checkResults!)
                       ListTile(
-                        dense: true,
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(
                           result.passed
-                              ? Icons.check_circle
-                              : Icons.cancel_outlined,
-                          color: result.passed
-                              ? const Color(0xFF059669)
-                              : const Color(0xFFDC2626),
+                              ? Icons.check_circle_rounded
+                              : Icons.cancel_rounded,
+                          color: result.passed ? Brand.green : Brand.danger,
+                          size: 28,
                         ),
-                        title: Text(s.checkLabel(result.check)),
+                        title: Text(
+                          s.checkLabel(result.check),
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                         subtitle: Text(result.detail),
                       ),
                   ],
@@ -432,22 +445,64 @@ class _EditorScreenState extends State<EditorScreen> {
     );
   }
 
-  Widget _notice(IconData icon, String text) {
-    final scheme = Theme.of(context).colorScheme;
+  Widget _feedbackPanel() {
+    final passed = _checkResults!.every((r) => r.passed);
+    final color = passed ? Brand.green : Brand.xp;
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: scheme.secondaryContainer,
-        borderRadius: BorderRadius.circular(14),
+        color: color.withValues(alpha: 0.15),
+        borderRadius: BorderRadius.circular(Radii.tile),
+        border: Border.all(color: color, width: 1.8),
       ),
       child: Row(
         children: [
-          Icon(icon, color: scheme.onSecondaryContainer),
+          Medallion(
+            icon: passed
+                ? Icons.celebration_rounded
+                : Icons.lightbulb_rounded,
+            color: color,
+            size: 50,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              passed ? s.checkPassed : s.checkFailed,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w900,
+                height: 1.45,
+                color: passed ? Brand.greenDeep : const Color(0xFF92600A),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _notice(IconData icon, String text) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: scheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(Radii.tile),
+        border: Border.all(color: scheme.outline, width: 1.2),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: scheme.onSecondaryContainer, size: 26),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
               text,
-              style: TextStyle(color: scheme.onSecondaryContainer),
+              style: TextStyle(
+                color: scheme.onSecondaryContainer,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                height: 1.45,
+              ),
             ),
           ),
         ],
@@ -459,21 +514,16 @@ class _EditorScreenState extends State<EditorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          s.program,
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 8),
+        SectionHeader(title: s.program),
+        const SizedBox(height: Space.listGap),
         if (_program.isEmpty)
-          _notice(Icons.touch_app_outlined, s.emptyProgram)
+          _notice(Icons.touch_app_rounded, s.emptyProgram)
         else
           for (final block in _program) _blockRow(block, 0),
         if (_insertTargetId != null) ...[
           const SizedBox(height: 10),
           _notice(
-            Icons.add_circle_outline,
+            Icons.add_circle_rounded,
             _insertIntoElse ? s.addElse : s.addInside,
           ),
           Align(
@@ -484,33 +534,45 @@ class _EditorScreenState extends State<EditorScreen> {
             ),
           ),
         ],
-        const SizedBox(height: 16),
-        Text(
-          s.palette,
-          style: Theme.of(
-            context,
-          ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 22),
+        SectionHeader(title: s.palette),
+        const SizedBox(height: Space.listGap),
         for (final entry in kPalette.entries) ...[
-          Padding(
-            padding: const EdgeInsets.only(top: 10, bottom: 6),
-            child: Text(
-              s.categoryLabel(entry.key),
-              style: TextStyle(
-                fontWeight: FontWeight.w800,
-                color: categoryColor(entry.key),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Medallion(
+                        icon: categoryIcon(entry.key),
+                        color: categoryColor(entry.key),
+                        size: 42,
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        s.categoryLabel(entry.key),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: categoryColor(entry.key)),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 9,
+                    runSpacing: 12,
+                    children: [
+                      for (final type in entry.value)
+                        _paletteButton(type, entry.key),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final type in entry.value)
-                _paletteButton(type, entry.key),
-            ],
-          ),
+          const SizedBox(height: Space.listGap),
         ],
       ],
     );
@@ -518,14 +580,19 @@ class _EditorScreenState extends State<EditorScreen> {
 
   Widget _paletteButton(String type, String category) {
     final color = categoryColor(category);
-    return Material(
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Radii.tile),
+        boxShadow: [BoxShadow(color: deepOf(color), offset: const Offset(0, 4))],
+      ),
+      child: Material(
       color: color,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(Radii.tile),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(Radii.tile),
         onTap: () => _addBlock(type),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 52, minWidth: 52),
+          constraints: const BoxConstraints(minHeight: 54, minWidth: 54),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -536,13 +603,14 @@ class _EditorScreenState extends State<EditorScreen> {
                 s.blockLabel(type),
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ],
           ),
         ),
+      ),
       ),
     );
   }
@@ -552,14 +620,17 @@ class _EditorScreenState extends State<EditorScreen> {
     final executing = block.id == _executingId;
     final isTarget = block.id == _insertTargetId;
     return Padding(
-      padding: EdgeInsets.only(left: depth * 22.0, bottom: 6),
+      padding: EdgeInsets.only(left: depth * 22.0, bottom: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
             decoration: BoxDecoration(
-              color: color.withValues(alpha: executing ? 1 : 0.92),
-              borderRadius: BorderRadius.circular(14),
+              color: color.withValues(alpha: executing ? 1 : 0.95),
+              borderRadius: BorderRadius.circular(Radii.tile),
+              boxShadow: [
+                BoxShadow(color: deepOf(color), offset: const Offset(0, 4)),
+              ],
               border: Border.all(
                 color: executing
                     ? const Color(0xFFFACC15)
@@ -576,9 +647,9 @@ class _EditorScreenState extends State<EditorScreen> {
                     onTap: _hasParams(block.type)
                         ? () => _editBlock(block)
                         : null,
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(Radii.tile),
                     child: Container(
-                      constraints: const BoxConstraints(minHeight: 52),
+                      constraints: const BoxConstraints(minHeight: 56),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 14,
                         vertical: 10,
@@ -588,8 +659,8 @@ class _EditorScreenState extends State<EditorScreen> {
                         _blockSummary(block),
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
@@ -645,7 +716,7 @@ class _EditorScreenState extends State<EditorScreen> {
     return IconButton(
       icon: Icon(icon, color: Colors.white, size: 22),
       onPressed: onPressed,
-      constraints: const BoxConstraints(minWidth: 48, minHeight: 52),
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 56),
       padding: EdgeInsets.zero,
     );
   }

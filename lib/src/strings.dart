@@ -41,6 +41,16 @@ class Strings {
     "No lessons loaded yet. Try the Playground.",
   );
   String get streakDays => pick("ဆက်တိုက်ရက်", "day streak");
+  String get greeting => pick("မင်္ဂလာပါ၊ ဆက်လေ့လာကြမယ်", "Hello, let's keep learning");
+  String get continueLearning => pick("ဆက်လေ့လာရန်", "Continue learning");
+  String get startLesson => pick("စရန်", "Start");
+  String get allDone => pick("သင်ခန်းစာအားလုံး ပြီးပါပြီ!", "All lessons done!");
+  String get weeklyGoal => pick("ဒီအပတ် ပန်းတိုင်", "This week's goal");
+  String get chaptersTitle => pick("အခန်းများ", "Chapters");
+  String get theme => pick("အရောင်", "Theme");
+  String get themeSystem => pick("စနစ်အတိုင်း", "Follow system");
+  String get themeLight => pick("အလင်း ပုံစံ", "Light");
+  String get themeDark => pick("အမှောင် ပုံစံ", "Dark");
 
   String get goal => pick("ရည်မှန်းချက်", "Goal");
   String get steps => pick("အဆင့်များ", "Steps");

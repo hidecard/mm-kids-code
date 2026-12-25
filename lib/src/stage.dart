@@ -57,14 +57,14 @@ class Stage extends StatelessWidget {
     return AspectRatio(
       aspectRatio: 4 / 3,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(Radii.tile),
         child: Container(
           decoration: BoxDecoration(
             color: scheme.brightness == Brightness.dark
                 ? const Color(0xFF1E293B)
                 : const Color(0xFFE0F2FE),
-            border: Border.all(color: scheme.outlineVariant),
-            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: scheme.outline, width: 1.5),
+            borderRadius: BorderRadius.circular(Radii.tile),
           ),
           child: CustomPaint(
             painter: _StagePainter(view, scheme.brightness),
