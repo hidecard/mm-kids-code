@@ -21,19 +21,22 @@ class MmKidsCodeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "Mm Kids Code",
-      debugShowCheckedModeBanner: false,
-      theme: kidsTheme(Brightness.light),
-      darkTheme: kidsTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
-      home: ListenableBuilder(
-        listenable: state,
-        builder: (context, _) {
-          if (!state.loaded) return const _Splash();
-          return Shell(state: state);
-        },
-      ),
+    return ListenableBuilder(
+      listenable: state,
+      builder: (context, _) {
+        return MaterialApp(
+          title: "Mm Kids Code",
+          debugShowCheckedModeBanner: false,
+          theme: kidsTheme(Brightness.light),
+          darkTheme: kidsTheme(Brightness.dark),
+          themeMode: switch (state.themeChoice) {
+            "light" => ThemeMode.light,
+            "dark" => ThemeMode.dark,
+            _ => ThemeMode.system,
+          },
+          home: !state.loaded ? const _Splash() : Shell(state: state),
+        );
+      },
     );
   }
 }
@@ -43,23 +46,29 @@ class _Splash extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 92,
-              height: 92,
+              width: 96,
+              height: 96,
               decoration: BoxDecoration(
-                color: scheme.primary,
-                borderRadius: BorderRadius.circular(26),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Brand.indigo, Brand.primary],
+                ),
+                borderRadius: BorderRadius.circular(28),
+                boxShadow: const [
+                  BoxShadow(color: Brand.primaryDeep, offset: Offset(0, 5)),
+                ],
               ),
               child: const Icon(
-                Icons.extension,
+                Icons.extension_rounded,
                 color: Colors.white,
-                size: 54,
+                size: 56,
               ),
             ),
             const SizedBox(height: 20),
