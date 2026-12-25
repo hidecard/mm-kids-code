@@ -1,0 +1,44 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pubspec.lock.orig
+
+# Android
+android/local.properties
+android/.gradle/
+android/app/debug
+android/app/profile
+android/app/release
+*.keystore
+*.jks
+key.properties
+
+# iOS / macOS
+ios/Pods/
+macos/Pods/
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# Windows / Linux
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets — licence seed and private material must NEVER be committed
+private/
+*.hex
+*seed*
+.env
+.env.*
