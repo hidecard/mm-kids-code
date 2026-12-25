@@ -3,6 +3,7 @@ import "package:flutter_test/flutter_test.dart";
 import "package:mm_kids_code/src/design.dart";
 import "package:mm_kids_code/src/models.dart";
 import "package:mm_kids_code/src/screens.dart";
+import "package:mm_kids_code/src/shell.dart";
 import "package:mm_kids_code/src/stage.dart";
 import "package:mm_kids_code/src/store.dart";
 
@@ -64,6 +65,8 @@ void main() {
       ),
     );
     expect(find.text("Mm Kids Code"), findsOneWidget);
+    expect(find.text("ဆက်လေ့လာရန်"), findsOneWidget);
+    expect(find.text("ဒီအပတ် ပန်းတိုင်"), findsOneWidget);
     expect(find.text("ရွေ့လျားမှု"), findsOneWidget);
     expect(find.text("Part of the AtuThin Ecosystem"), findsOneWidget);
     expect(find.text("atuthin.com"), findsOneWidget);
@@ -102,5 +105,42 @@ void main() {
     await tester.tap(find.text("English"));
     await tester.pump();
     expect(find.text("Language"), findsOneWidget);
+  });
+
+  testWidgets("theme sheet switches theme choice", (tester) async {
+    tester.view.physicalSize = const Size(900, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final state = seededState();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: kidsTheme(Brightness.light),
+        home: Scaffold(
+          body: ListenableBuilder(
+            listenable: state,
+            builder: (context, _) => SettingsScreen(state: state),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text("အရောင်"));
+    await tester.pumpAndSettle();
+    expect(find.text("အမှောင် ပုံစံ"), findsOneWidget);
+    await tester.tap(find.text("အမှောင် ပုံစံ"));
+    await tester.pumpAndSettle();
+    expect(state.themeChoice, "dark");
+  });
+
+  testWidgets("shell shows floating pill navigation", (tester) async {
+    final state = seededState();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: kidsTheme(Brightness.light),
+        home: Shell(state: state),
+      ),
+    );
+    expect(find.byType(FloatingNav), findsOneWidget);
+    expect(find.text("ပင်မ"), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
