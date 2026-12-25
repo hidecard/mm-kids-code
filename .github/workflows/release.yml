@@ -1,0 +1,117 @@
+name: Release
+
+# Publishes a GitHub Release only when a v* tag is pushed, or when run
+# manually from the Actions tab with an explicit tag. Never runs on
+# ordinary pushes to main.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.0)
+        required: true
+        default: v1.0.0
+      include_macos:
+        description: Include macOS build
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+
+jobs:
+  build-android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+      - run: flutter config --jdk-dir="$JAVA_HOME"
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - run: cp build/app/outputs/flutter-apk/app-release.apk mm-kids-code-$TAG-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-android
+          path: mm-kids-code-*-android.apk
+
+  build-windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - shell: pwsh
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath "mm-kids-code-$env:TAG-windows.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: mm-kids-code-*-windows.zip
+
+  build-macos:
+    if: github.event_name == 'push' || inputs.include_macos
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.35.7
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - run: cd build/macos/Build/Products/Release && ditto -c -k --sequesterRsrc --keepParent *.app $GITHUB_WORKSPACE/mm-kids-code-$TAG-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-macos
+          path: mm-kids-code-*-macos.zip
+
+  publish:
+    # Android + Windows must succeed; macOS may be skipped (manual run
+    # without it) or fail on runner shortage without blocking the release.
+    if: always() && needs.build-android.result == 'success' && needs.build-windows.result == 'success' && needs.build-macos.result != 'cancelled'
+    needs: [build-android, build-windows, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          name: Mm Kids Code ${{ env.TAG }}
+          files: dist/*
+          body: |
+            ## Mm Kids Code ${{ env.TAG }}
+
+            Block coding for Myanmar kids aged 7-12: snap colourful
+            blocks together, press Run, and watch the sprite move,
+            draw, talk and play on the stage. Burmese first, English
+            toggle. Fully offline - no account, no ads, no internet
+            needed. Android, Windows and macOS.
+
+            - 8 chapters, 26 block types, step-by-step lessons with
+              a challenge and a checkpoint quiz in every lesson
+            - Free: Move + Draw chapters and the Playground, forever
+            - Pro: all chapters, 19,000 MMK lifetime, 1 device 1 key
+              (Telegram @hidecard1)
+
+            If the macOS asset is missing, GitHub macOS runners were
+            unavailable for this run; it follows in a later release.
+
+            Learn more free lessons at https://www.atuthin.com/
