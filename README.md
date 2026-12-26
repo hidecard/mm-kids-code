@@ -1,13 +1,14 @@
 # Mm Kids Code
 
-**Block coding for Myanmar kids aged 7–12** — snap colourful blocks together,
-press **Run**, and watch the sprite move, draw, talk and play on the stage.
+**Block coding for Myanmar kids aged 7–12** — tap colourful blocks to add
+them (no dragging needed), press **Run**, and watch the sprite move, draw,
+talk and play on the stage.
 Burmese first (English toggle), step-by-step lessons, and a free Playground
 for making your own projects. Fully **offline**: no account, no ads, no
 internet needed. Android + Windows + macOS (Flutter).
 
 > မြန်မာအကျဉ်း: အသက် ၇–၁၂ နှစ် မြန်မာကလေးများအတွက် block coding app ဖြစ်သည်။
-> အရောင်စုံ block များကို ဆက်ပြီး **Run** နှိပ်လိုက်လျှင် sprite က ရွေ့၊ ဆွဲ၊
+> အရောင်စုံ block များကို နှိပ်ထည့်ပြီး **Run** နှိပ်လိုက်လျှင် sprite က ရွေ့၊ ပုံဆွဲ၊
 > စကားပြော၊ ကစားပြသည်။ မြန်မာဘာသာ အဓိက (English ပြောင်းလို့ရ)၊ အဆင့်ဆင့်
 > သင်ခန်းစာများ ပါပြီး ကိုယ်ပိုင် project လုပ်ရန် Playground အခမဲ့ ပါသည်။
 > လုံးဝ **Offline** — account မလို၊ ကြော်ငြာ မပါ၊ internet မလိုပါ။
@@ -37,6 +38,14 @@ internet needed. Android + Windows + macOS (Flutter).
   export/import as JSON.
 - **Progress** is kept on the device only — chapters done, lessons done,
   simple streak. No account, nothing leaves the phone/computer.
+- **Parent report + certificates** (Settings, behind a grown-up arithmetic
+  check — no PIN stored): progress for each of the 8 chapters
+  (passed / practice needed / not started, with checkpoint-quiz %), an
+  optional child name kept only on the device, and an offline completion
+  certificate per chapter plus a final certificate for all 128 lessons.
+  Certificates export as a PNG file and as copyable text, only when the
+  parent taps export; the app uploads nothing. A certificate only records
+  completion inside Mm Kids Code — it is not an accredited qualification.
 - **Burmese UI by default**, English toggle. Dark mode follows the system.
 
 ## Free vs Pro
@@ -52,11 +61,17 @@ and you get back a key for that device. Activation is fully offline (type the
 key into the app). Note: reinstalling the app or changing device creates a
 new device code, so a new key is needed — keep your purchase message.
 
+**Families / siblings:** one key covers one device, and every child in the
+family may use Pro on that same device (progress is shared on that device).
+A second phone/computer needs its own key.
+
 > မြန်မာ: Move + Draw chapter နှင့် Playground (block ၂၆ မျိုးလုံး) ကို ထာဝရ
 > အခမဲ့ သုံးနိုင်သည်။ Chapter ၈ ခုလုံး ဖွင့်ရန် Pro **19,000 MMK** (lifetime
 > တစ်ခါဝယ်၊ 1 device 1 key) ဖြစ်သည်။ App ထဲက device code ကို Telegram
 > **@hidecard1** သို့ ပို့ပြီး key ရယူပါ။ App ပြန်တင်လျှင်/ဖုန်းပြောင်းလျှင်
 > device code အသစ် ဖြစ်သောကြောင့် key အသစ် လိုပါသည်။
+> မောင်နှမများ တူတဲ့စက်မှာ Pro ကို အတူ သုံးနိုင်ပါသည် (တိုးတက်မှုက
+> အဲဒီစက်ထဲမှာ မျှဝေထားပါသည်)။ စက်မတူလျှင် key သီးခြား လိုပါသည်။
 
 ## AtuThin Ecosystem
 
