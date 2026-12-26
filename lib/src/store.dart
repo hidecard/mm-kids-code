@@ -33,6 +33,10 @@ class AppState extends ChangeNotifier {
   List<Project> projects = [];
   String deviceCode = "";
   String licenceKey = "";
+
+  /// Optional child name for the parent report / certificates. Stored only
+  /// in this device's JSON state; never sent anywhere (offline app).
+  String childName = "";
   int streakDays = 0;
   String lastOpenDay = "";
 
@@ -126,6 +130,7 @@ class AppState extends ChangeNotifier {
                   : "system";
           deviceCode = json["deviceCode"]?.toString() ?? "";
           licenceKey = json["licenceKey"]?.toString() ?? "";
+          childName = json["childName"]?.toString() ?? "";
           streakDays =
               json["streakDays"] is num ? (json["streakDays"] as num).toInt() : 0;
           lastOpenDay = json["lastOpenDay"]?.toString() ?? "";
@@ -182,6 +187,7 @@ class AppState extends ChangeNotifier {
           "themeChoice": themeChoice,
           "deviceCode": deviceCode,
           "licenceKey": licenceKey,
+          "childName": childName,
           "streakDays": streakDays,
           "lastOpenDay": lastOpenDay,
           "completedLessons": completedLessons.toList(),
@@ -197,6 +203,14 @@ class AppState extends ChangeNotifier {
   void setThemeChoice(String choice) {
     if (!const {"system", "light", "dark"}.contains(choice)) return;
     themeChoice = choice;
+    notifyListeners();
+    save();
+  }
+
+  void setChildName(String name) {
+    final trimmed = name.trim();
+    if (trimmed == childName) return;
+    childName = trimmed;
     notifyListeners();
     save();
   }

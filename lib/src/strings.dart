@@ -17,8 +17,8 @@ class Strings {
   String get settings => pick("ဆက်တင်", "Settings");
 
   String get tagline => pick(
-    "ဘလောက်တွေ ဆက်ပြီး ကုဒ်ရေးကြစို့!",
-    "Snap blocks together and code!",
+    "ဘလောက်တွေ နှိပ်ထည့်ပြီး ကုဒ်ရေးကြစို့!",
+    "Tap blocks to add them and code!",
   );
   String get free => pick("အခမဲ့", "FREE");
   String get pro => "PRO";
@@ -147,8 +147,10 @@ class Strings {
     "Reinstalling creates a new device code and needs a new key.",
   );
   String get oneDeviceNote => pick(
-    "ကီးတစ်ခုက စက်တစ်ခုအတွက်ပဲ ဖြစ်ပါတယ်။",
-    "One key works on one device.",
+    "ကီးတစ်ခုက စက်တစ်ခုအတွက်ပဲ ဖြစ်ပါတယ်။ မောင်နှမများ တူတဲ့စက်မှာ "
+        "အတူ သုံးနိုင်ပါတယ်၊ စက်မတူလျှင် ကီး သီးခြား လိုပါတယ်။",
+    "One key works on one device. Siblings can share the same device; "
+        "a different device needs its own key.",
   );
 
   String get language => pick("ဘာသာစကား", "Language");

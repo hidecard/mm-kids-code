@@ -14,6 +14,7 @@ import "editor.dart";
 import "engine.dart";
 import "licence.dart";
 import "models.dart";
+import "parent_report.dart";
 import "store.dart";
 
 Future<void> _copyText(BuildContext context, AppState state, String text) async {
@@ -1774,6 +1775,48 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 Icon(
                   Icons.chevron_right_rounded,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: Space.listGap),
+      Card(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(Radii.card),
+          // Adult arithmetic gate first; report + certificate export live
+          // behind it (parent_report.dart). No PIN is stored.
+          onTap: () => openParentReport(context, state),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                const Medallion(
+                  icon: Icons.family_restroom_rounded,
+                  color: Brand.primary,
+                  size: 48,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        parentReportTitle(state.my),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        parentReportSubtitle(state.my),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.lock_rounded,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ],
