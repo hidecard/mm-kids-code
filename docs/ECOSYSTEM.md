@@ -3,8 +3,8 @@
 Mm Kids Code is part of one learning ladder under **AtuThin**, built for
 Myanmar learners, Burmese first and offline friendly:
 
-1. **Mm Kids Code** (this app) — block coding for ages 7–12. Kids snap
-   blocks together and learn sequencing, loops, decisions and variables
+1. **Mm Kids Code** (this app) — block coding for ages 7–12. Kids tap
+   blocks to add them and learn sequencing, loops, decisions and variables
    by making the sprite move, draw and play.
 2. **Mm Code** — the next step: real Python, JavaScript, HTML/CSS and SQL
    in an offline playground with Burmese exercises and auto-checks, for
