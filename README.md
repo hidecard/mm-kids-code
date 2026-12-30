@@ -85,6 +85,16 @@ See [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md) for the full picture and
 [docs/PRIVACY.md](docs/PRIVACY.md) for privacy (short version: the app
 collects nothing).
 
+## Changelog
+
+- **v1.2.0** — Parent report + certificates (Settings, behind a grown-up
+  arithmetic check): per-chapter progress with checkpoint-quiz %, optional
+  child name kept on-device, offline completion certificate per chapter
+  plus a final certificate for all 128 lessons (PNG / copyable text export).
+  Android + Windows; macOS remains v1.1.0 until a macOS build is published.
+- **v1.1.0** — 8 chapters, 128 lessons, 26 block types, tap-to-add blocks
+  (no dragging), free Playground, Pro 19,000 MMK lifetime (1 device 1 key).
+
 ## Build
 
 ```bash
